@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аналитика — AI Trading Simulator</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <!-- Chart.js для аналитических графиков -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────────────────── -->
+<header class="header">
+  <div class="header-logo">
+    <div class="logo-icon">📈</div>
+    AI Trader
+  </div>
+  <nav class="header-nav">
+    <a href="/" class="nav-link">Дашборд</a>
+    <a href="/analytics" class="nav-link active">Аналитика</a>
+  </nav>
+  <div class="header-right">
+    <span id="model-badge" class="agent-badge stopped">
+      <span class="status-dot"></span>
+      <span id="model-text">—</span>
+    </span>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ── Переключатель источника данных ─────────────────────────── -->
+  <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+    <h2 style="font-size:18px; font-weight:700;">Аналитика торговли</h2>
+    <div class="period-selector" style="margin-left:auto;">
+      <button class="period-btn active" id="src-backtest" onclick="setSource(true)">Бэктест</button>
+      <button class="period-btn" id="src-live" onclick="setSource(false)">Live</button>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="loadAll()">↺ Обновить</button>
+  </div>
+
+  <!-- ── Ключевые метрики ───────────────────────────────────────── -->
+  <div class="grid-4" style="grid-template-columns: repeat(4, 1fr);">
+    <div class="card metric-card">
+      <div class="metric-label">Всего сделок</div>
+      <div class="metric-value neutral" id="m-total">—</div>
+      <div class="metric-sub" id="m-wl">—</div>
+    </div>
+    <div class="card metric-card">
+      <div class="metric-label">Общий P&L</div>
+      <div class="metric-value neutral" id="m-pnl">—</div>
+      <div class="metric-sub" id="m-pnl-sub">—</div>
+    </div>
+    <div class="card metric-card">
+      <div class="metric-label">Profit Factor</div>
+      <div class="metric-value neutral" id="m-pf">—</div>
+      <div class="metric-sub" id="m-pf-sub">—</div>
+    </div>
+    <div class="card metric-card">
+      <div class="metric-label">Макс. просадка</div>
+      <div class="metric-value neutral" id="m-dd">—</div>
+      <div class="metric-sub" id="m-dd-sub">—</div>
+    </div>
+  </div>
+
+  <!-- ── Графики ────────────────────────────────────────────────── -->
+  <div style="display:grid; grid-template-columns: 2fr 1fr; gap:16px; margin-bottom:20px;">
+
+    <!-- Кривая капитала -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Кривая капитала (Equity Curve)</span>
+      </div>
+      <canvas id="equity-chart" height="220"></canvas>
+    </div>
+
+    <!-- Распределение P&L по сделкам -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Распределение P&L</span>
+      </div>
+      <canvas id="pnl-dist-chart" height="220"></canvas>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:20px;">
+
+    <!-- Причины выхода -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Причины закрытия позиций</span>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:center; height:200px;">
+        <canvas id="exit-reasons-chart" style="max-height:200px;"></canvas>
+      </div>
+    </div>
+
+    <!-- Средний P&L по типу выхода -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Средний P&L по типу выхода</span>
+      </div>
+      <canvas id="avg-pnl-chart" height="200"></canvas>
+    </div>
+  </div>
+
+  <!-- ── Детальная таблица метрик ───────────────────────────────── -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Детальные метрики</span>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 0;">
+      <div id="metrics-table"></div>
+      <div id="metrics-table-2"></div>
+      <div id="metrics-table-3"></div>
+    </div>
+  </div>
+
+</main>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="/static/js/analytics.js"></script>
+</body>
+</html>
