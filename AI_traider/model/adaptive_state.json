@@ -1,0 +1,14 @@
+{
+  "autotrain_ait_1": {
+    "last_train_date": "2026-03-19T15:24:58.922252",
+    "train_window": "2023-03-20 → 2026-02-17",
+    "cv_auc": 0.7302,
+    "n_samples": 8090
+  },
+  "autotrain_ait_2": {
+    "last_train_date": "2026-03-19T15:25:50.169205",
+    "train_window": "2023-03-20 → 2026-02-17",
+    "cv_auc": 0.6519,
+    "n_samples": 6242
+  }
+}

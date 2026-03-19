@@ -1,0 +1,97 @@
+# =============================================
+# AIT_2 — Второй AI Trading Bot
+# Активы: LTC, MATIC, TRX, UNI, ATOM, AAVE, FTM, NEAR
+# Работает параллельно с AIT_1 (ETH, BNB, XRP, ADA, DOGE, LINK, DOT)
+# =============================================
+
+# ── Активы для ОБУЧЕНИЯ AIT_2 ─────────────────────────────────────────────
+# BTC включён для add_btc_features (макро-контекст), но не торгуется
+watchlist:
+  - "BTC-USD"
+  - "LTC-USD"
+  - "MATIC-USD"
+  - "TRX-USD"
+  - "UNI-USD"
+  - "ATOM-USD"
+  - "AAVE-USD"
+  - "FTM-USD"
+  - "NEAR-USD"
+
+# ── Активы для ТОРГОВЛИ AIT_2 ─────────────────────────────────────────────
+# ATOM убран: -537 PnL (54% win, 3x плечо = катастрофа)
+# MATIC убран: -147 PnL (55% win)
+# TRX убран:    -89 PnL (54% win)
+trade_watchlist:
+  - "LTC-USD"
+  - "UNI-USD"
+  - "AAVE-USD"
+  - "FTM-USD"
+  - "NEAR-USD"
+
+# Таймфреймы
+timeframe: "1h"
+train_timeframe: "1d"
+
+# ── Параметры счёта ───────────────────────────────────────────────────────
+initial_balance: 100.0
+
+# ── Торговые издержки ─────────────────────────────────────────────────────
+commission: 0.001
+slippage: 0.0005
+
+# ── Риск-менеджмент ───────────────────────────────────────────────────────
+max_allocation_pct: 0.30
+max_concurrent_positions: 6
+min_signal_gap: 0.02
+
+# Параметры позиции (такие же как AIT_1)
+stop_loss_pct: 0.05
+take_profit_pct: 0.08
+
+# Trailing stop
+trailing_stop_pct: 0.03
+trailing_activation_pct: 0.04
+
+# ── Кредитное плечо ───────────────────────────────────────────────────────
+leverage:
+  enabled: true
+  level_2x: 0.58
+  level_3x: 0.62
+  max_leverage: 3
+
+# ── Параметры предсказания ────────────────────────────────────────────────
+prediction_horizon: 5
+label_threshold: 0.02
+signal_threshold_buy: 0.53
+signal_threshold_sell: 0.42
+
+# ── Настройки модели LightGBM (отдельная модель для AIT_2) ───────────────
+model:
+  n_estimators: 3000
+  learning_rate: 0.006
+  max_depth: 6
+  num_leaves: 48
+  feature_fraction: 0.65
+  bagging_fraction: 0.75
+  bagging_freq: 3
+  min_child_samples: 30
+  model_path: "model/lgbm_model_ait2.pkl"
+
+# ── Периоды данных ────────────────────────────────────────────────────────
+# AIT_2 монеты имеют меньше истории — обучаем с 2019
+# AIT_2 монеты доступны с 2019, обучаем до 2023 включая халвинг-ралли
+data:
+  train_start: "2019-01-01"
+  train_end:   "2023-12-31"
+  test_start:  "2024-01-01"
+  test_end:    "2026-03-18"
+
+# API (тот же порт — AIT_2 работает внутри того же сервера)
+api:
+  host: "0.0.0.0"
+  port: 8000
+  update_interval: 300
+
+# База данных — общая
+database:
+  path: "trading.db"
